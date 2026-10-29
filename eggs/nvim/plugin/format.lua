@@ -15,11 +15,11 @@ local load = function()
       biome = {
         append_args = { ("--config-path=%s"):format(path("biome", "biome.json")) },
       },
-      -- oxfmt = {
-      --   inherit = false,
-      --   command = "oxfmt",
-      --   args = { "-c", path("oxfmt", "oxfmt.json"), "$FILENAME" }
-      -- },
+      oxfmt = {
+        inherit = false,
+        command = "oxfmt",
+        args = { "-c", path("oxfmt", "oxfmt.json"), "$FILENAME" }
+      },
       taplo = {
         append_args = { "-c", path("taplo", "taplo.toml") },
       },
@@ -39,7 +39,7 @@ local load = function()
       fmtron = {
         inherit = false,
         command = "fmtron",
-        args = { "-d", "-w", "80", "-i", "$FILENAME" },
+        args = { "-d", "-w", "80", "--no-config", "$FILENAME" },
       },
     },
     formatters_by_ft = {

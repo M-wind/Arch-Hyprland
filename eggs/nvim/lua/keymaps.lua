@@ -90,8 +90,10 @@ map("n", "<leader>wj", "<C-W>s", { desc = "Split Window Down" })
 map("n", "<leader>wl", "<C-W>v", { desc = "Split Window Right" })
 
 -- scroll
-map("n", "<C-f>", "<C-d>", { desc = "Scroll Down" })
+map("n", "<C-f>", "<C-d>", { desc = "Scroll Down"})
 map("n", "<C-d>", "<C-u>", { desc = "Scroll Up" })
+map("n", "<C-u>", '<nop>')
+map("n", "<C-b>", '<nop>')
 
 -- highlights under cursor
 -- map("n", "<leader>ui", vim.show_pos, { desc = "Inspect Pos" })

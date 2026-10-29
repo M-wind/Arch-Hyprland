@@ -1,5 +1,6 @@
 -- npm i -g vscode-langservers-extracted
 -- https://github.com/neovim/nvim-lspconfig/blob/master/lsp/jsonls.lua
+
 return {
   cmd = function(dispatchers, config)
     local cmd = "vscode-json-language-server"
@@ -15,3 +16,8 @@ return {
   init_options = { provideFormatter = false },
   root_markers = { ".git" },
 }
+
+-- return {
+--   cmd = { "light-json-lsp" },
+--   filetypes = { "json", "jsonc" },
+-- }
