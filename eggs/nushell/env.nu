@@ -11,14 +11,16 @@ $env.LANG = "en_US.UTF-8"
 
 $env.CARGO_HOME = $env.HOME | path join language/rust/cargo 
 $env.RUSTUP_HOME = $env.HOME | path join language/rust/rustup
-$env.RUSTUP_DIST_SERVER = "https://mirrors.aliyun.com/rustup"
-$env.RUSTUP_UPDATE_ROOT = "https://mirrors.aliyun.com/rustup/rustup"
+# $env.RUSTUP_DIST_SERVER = "https://mirrors.aliyun.com/rustup"
+# $env.RUSTUP_UPDATE_ROOT = "https://mirrors.aliyun.com/rustup/rustup"
+$env.RUSTUP_DIST_SERVER = "https://mirrors.huaweicloud.com/rustup"
+$env.RUSTUP_UPDATE_ROOT = "https://mirrors.huaweicloud.com/rustup/rustup"
 
 $env.LIBSEAT_BACKEND = "logind"
 $env.WINEPREFIX = $env.HOME | path join game/.wine
 $env.WINEDEBUG = "-all"
 
-$env.FZF_DEFAULT_COMMAND = "fd --type file --type symlink --type socket --hidden"
+$env.FZF_DEFAULT_COMMAND = "fd --type file --type symlink --hidden"
 $env.FZF_DEFAULT_OPTS = "
 --color=dark
 --color=hl+:green,hl:green
@@ -55,6 +57,7 @@ $env.PATH = (
     | prepend ($env.HOME | path join app tldr)
     | prepend ($env.HOME | path join app exiftool)
     | prepend ($env.HOME | path join app lsp)
+    | prepend ($env.HOME | path join app git bin)
     | prepend ($env.CARGO_HOME | path join bin)
     | prepend ($env.HOME | path join game)
     | prepend ($env.HOME | path join game wine bin)

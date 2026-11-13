@@ -5,6 +5,11 @@ $env.config.color_config.hints = 'white_dimmed'
 $env.config.color_config.shape_garbage = { fg: 'red'}
 $env.config.color_config.shape_external = 'blue'
 $env.config.color_config.shape_internalcall = 'blue_bold'
+$env.config.color_config.search_result = { fg: "red", attr: 'bold italic' }
+$env.config.status_line = {
+  enable: false
+}
+
 $env.config.keybindings ++= [
   {
     name: zoxide_history
@@ -16,7 +21,7 @@ $env.config.keybindings ++= [
         send: ExecuteHostCommand
         cmd: "
           zoxide query -s -l
-            | fzf  --accept-nth=2 --height=45% --layout=reverse --preview='eza --all --icons --color=always {2..}' --preview-window=down,30% --input-label='Zoxide History'
+            | fzf --accept-nth=2 --height=45% --layout=reverse --preview='eza --all --icons --color=always {2..}' --preview-window=down,30% --input-label='Zoxide History'
             | cd $in
         "
       }
