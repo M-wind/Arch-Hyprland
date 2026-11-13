@@ -240,10 +240,12 @@ binds {
     // Print repeat=false { screenshot-screen; }
     // Mod+Shift+S hotkey-overlay-title="Open ScreenShot" repeat=false { screenshot; }
     Print hotkey-overlay-title="ScreenShot full" repeat=false {
-        spawn-sh "screentool -n -t capture -s full -f ~/screenshots/img-full-$(date +'%F-%T-%N.png')"
+        // spawn-sh "screentool -n -t capture -s full -f ~/screenshots/img-full-$(date +'%F-%T-%N.png')"
+        spawn-sh "screentool -n -t capture -s full -f img-full-$(date +'%F-%T-%N.png')"
     }
     Mod+Shift+S hotkey-overlay-title="ScreenShot area" repeat=false {
-        spawn-sh "screentool -n -t capture -s area -f ~/screenshots/img-area-$(date +'%F-%T-%N.png')"
+        // spawn-sh "screentool -n -t capture -s area -f ~/screenshots/img-area-$(date +'%F-%T-%N.png')"
+        spawn-sh "screentool -n -t capture -s area -f img-area-$(date +'%F-%T-%N.png')"
     }
     Mod+G hotkey-overlay-title="Record area" repeat=false {
         spawn-sh "screentool -n -t record -s area -f ~/screenshots/video-area-$(date +'%F-%T-%N.mkv')"

@@ -26,3 +26,7 @@ layer-rule {
         xray false
     }
 }
+// layer-rule {
+//     match namespace="bar"
+//     block-out-from "screen-capture"
+// }
