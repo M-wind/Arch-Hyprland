@@ -19,8 +19,8 @@ local options = {
 
     -- Maximum thumbnail generation size in pixels (scaled down to fit)
     -- Values are scaled when hidpi is enabled
-    max_height = 200,
-    max_width = 200,
+    max_height = 300,
+    max_width = 300,
 
     -- Scale factor for thumbnail display size (requires mpv 0.38+)
     -- Note that this is lower quality than increasing max_height and max_width
@@ -67,10 +67,12 @@ function subprocess(args, async, callback)
     callback = callback or function() end
 
     if not pre_0_30_0 then
+        -- FIXME: figure out which exact env var needs to be stripped. (PR: #144, Issue: #106 and #139)
+        local env = os_name == "darwin" and "PATH="..os.getenv("PATH") or nil
         if async then
-            return mp.command_native_async({name = "subprocess", playback_only = true, args = args, detach = true}, callback)
+            return mp.command_native_async({name = "subprocess", playback_only = true, args = args, env = env}, callback)
         else
-            return mp.command_native({name = "subprocess", playback_only = false, capture_stdout = true, args = args})
+            return mp.command_native({name = "subprocess", playback_only = false, capture_stdout = true, args = args, env = env})
         end
     else
         if async then

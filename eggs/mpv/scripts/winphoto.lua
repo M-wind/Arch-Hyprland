@@ -41,6 +41,7 @@ local size = {
   vol_panel_h = 40,
   item_h = 24,
   item_gap = 4,
+  panel_gap = 3,
   sub_panel_x = 0,
   sub_panel_y = 0,
   sub_panel_w = 130,
@@ -72,8 +73,10 @@ local icons = {
 }
 
 local style = {
-  hover = "\\1c&HFFFFFF&\\1a&HE0&\\3a&HDF&\\bord0",
-  panel = "\\1c&H2C2C2C&\\1a&H10&\\3a&H15&\\bord0.3",
+  -- hover = "\\1c&HFFFFFF&\\1a&HE0&\\3a&HDF&\\bord0",
+  -- panel = "\\1c&H060908&\\1a&H25&\\3a&H15&\\bord0.3",
+  hover = "\\1c&HFFFFFF&\\1a&HEA&\\3a&HDF&\\bord0",
+  panel = "\\1c&H0A0806&\\1a&H35&\\3c&HFFFFFF&\\3a&HD0&\\bord1.5\\blur2",
   bar_low = "\\1c&H808080&\\bord0",
   bar_up = "\\1c&HFFFFFF&\\bord0",
   bar_cache = "\\1c&HD0D5B5&\\bord0",
@@ -543,7 +546,7 @@ local switch = {
     local y = elements["panel"].ele.info.y - h
     if size.audio_panel_h ~= h or x ~= size.audio_panel_x then
       size.audio_panel_x = x
-      size.audio_panel_y = y
+      size.audio_panel_y = y - size.panel_gap
       size.audio_panel_h = h
       gen_audio_elements()
     end
@@ -560,7 +563,7 @@ local switch = {
     local y = elements["panel"].ele.info.y - h
     if size.sub_panel_h ~= h or x ~= size.sub_panel_x then
       size.sub_panel_x = x
-      size.sub_panel_y = y
+      size.sub_panel_y = y - size.panel_gap
       size.sub_panel_h = h
       gen_sub_elements()
     end
@@ -572,7 +575,7 @@ local switch = {
     if not continue then return end
     local info = elements["volume"].ele.info
     local x = info.x + info.w / 2 - size.vol_panel_w / 2
-    local y = elements["panel"].ele.info.y - size.vol_panel_h
+    local y = elements["panel"].ele.info.y - size.vol_panel_h - size.panel_gap
     if vol_elements == nil or x ~= size.vol_panel_x or y ~= size.vol_panel_y then
       size.vol_panel_x = x
       size.vol_panel_y = y
@@ -743,7 +746,7 @@ local hover = function()
       local info = elements["time_bar_low"].ele.info
       local len = x - info.x
       local seconds = math.floor(len * time.duration / info.w)
-      local y = math.floor(size.h / 720 * size.panel_y) - 10 - thumbfast.height
+      local y = math.floor(size.h / 720 * size.panel_y) - 9 - thumbfast.height
       mp.commandv(
         "script-message-to",
         "thumbfast",
@@ -931,7 +934,7 @@ mp.observe_property("track-list", "native", function(_, val)
     if track.type == "sub" then
       sub_pure(track)
     end
-    if track.type == "audio" then
+    if track.type == "audio" and track["audio-channels"] ~= nil then
       audio_pure(track)
     end
   end
@@ -941,7 +944,7 @@ mp.observe_property("track-list", "native", function(_, val)
     local x = info.x + info.w / 2 - size.sub_panel_w / 2
     local y = elements["panel"].ele.info.y - h
     size.sub_panel_x = x
-    size.sub_panel_y = y
+    size.sub_panel_y = y - size.panel_gap
     size.sub_panel_h = h
     gen_sub_elements()
   end
@@ -951,7 +954,7 @@ mp.observe_property("track-list", "native", function(_, val)
     local h = (#audio_list + 1) * size.item_gap + #audio_list * size.item_h
     local y = elements["panel"].ele.info.y - h
     size.audio_panel_x = x
-    size.audio_panel_y = y
+    size.audio_panel_y = y - size.panel_gap
     size.audio_panel_h = h
     gen_audio_elements()
   end
