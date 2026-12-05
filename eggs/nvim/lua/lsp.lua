@@ -87,11 +87,12 @@ require("utils.lazyload").on_vim_enter(function()
   vim.lsp.enable({
     "rust_analyzer",
     -- "bacon_ls",
-    "vtsls",
     "tailwindcss",
     "jsonls",
     "nushell",
     "systemd_lsp",
     -- "emmylua_ls",
+    -- "vtsls",
+    "tsc",
   })
 end)
