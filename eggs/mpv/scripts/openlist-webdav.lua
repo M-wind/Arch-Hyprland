@@ -1,10 +1,10 @@
-local basePath = "http://192.168.1.1:5244"
--- 阿里云盘
+local protocol, baseUrl = "http://", "192.168.1.1:5244"
 local route, root = "/dav/%E9%98%BF%E9%87%8C%E4%BA%91%E7%9B%98/", "/dav/%E9%98%BF%E9%87%8C%E4%BA%91%E7%9B%98/"
--- 迅雷网盘
--- local route, root = "/dav/%E8%BF%85%E9%9B%B7%E7%BD%91%E7%9B%98/", "/dav/%E8%BF%85%E9%9B%B7%E7%BD%91%E7%9B%98/"
+local auth, uname, password = true, "Z_wind", "123456"
 
-local uname, password = "Z_wind", "123456"
+-- local protocol, baseUrl = "http://", "192.168.1.103:9999"
+-- local route, root = "/", "/"
+-- local auth, uname, password = false, "", ""
 
 local baseStyle = "\\rDefault\\bord0.8"
 local currentId, pageNumber, currentList, currentPage, more, pageCount = 1, 15, {}, 1, 0, 1
@@ -74,13 +74,13 @@ local function list(ref)
     capture_stdout = true,
     args = {
       "curl",
-      "-u",
-      uname .. ":" .. password,
       "-X",
       "PROPFIND",
-      basePath .. ref,
+      protocol .. baseUrl .. ref,
       "-H",
       "Depth: 1",
+      auth and "-u" or nil,
+      auth and uname .. ":" .. password or nil,
     },
   })
   if result.status ~= 0 then
@@ -89,15 +89,15 @@ local function list(ref)
   local i = 1
   local url = string.reverse(ref)
   local _, _, c = string.find(url, "/(.-)/")
-  url = string.sub(url, 1 + #c + 1)
-  url = string.reverse(url)
-  -- route = url == "" and "Root" or string.gsub(url, '%%(%x%x)', function(h) return string.char(tonumber(h, 16)) end)
-
+  if c ~= nil then
+    url = string.sub(url, 1 + #c + 1)
+    url = string.reverse(url)
+  end
   if ref ~= root then
-    table.insert(currentList, i, { id = i, displayname = "󰁭󰁭󰁭", href = url, type = "pointer" })
+    -- table.insert(currentList, i, { id = i, displayname = "󰁭󰁭󰁭", href = url, type = "pointer" })
+    table.insert(currentList, i, { id = i, displayname = "🔙🔙🔙", href = url, type = "pointer" })
     i = i + 1
   end
-
   getHref(result.stdout, ref, i)
   -- if ref ~= href then
   --     table.insert(currentList, #currentList + 1, { id = #currentList + 1, displayname = "...", href = href, type = "folder" })
@@ -237,16 +237,11 @@ local function right()
 end
 
 local function getUrl(href)
-  local path = string.sub(href, 5)
-  -- local url = basePath .. "/api/fs/get?path=" .. path
-  -- local result = utils.subprocess({
-  --     args = { 'powershell', 'Invoke-RestMethod -Uri ' .. url .. ' | ConvertTo-json' },
-  --     cancellable = false
-  -- })
-  -- if result.status ~= 0 then return end
-  -- result = utils.parse_json(result.stdout)
-  -- return basePath .. "/d" .. path .. "?sign=" .. result.data.sign
-  return basePath .. "/d" .. path
+  if auth then
+    return protocol .. uname .. ":" .. password .. "@" .. baseUrl .. href
+  else
+    return protocol ..baseUrl .. href
+  end
 end
 
 local function remove_key_bingding()
@@ -294,6 +289,7 @@ local function add_forced_key_binding()
   mp.add_forced_key_binding("h", "Left", left, "repeatable")
   mp.add_forced_key_binding("l", "Right", right, "repeatable")
   mp.add_forced_key_binding("o", "Enter", enter, "repeatable")
+  mp.add_forced_key_binding("ESC", "ESC", remove, "repeatable")
 end
 
 local function open()
@@ -306,7 +302,6 @@ local function open()
     add_forced_key_binding()
   else
     remove()
-    display = true
   end
 end
 

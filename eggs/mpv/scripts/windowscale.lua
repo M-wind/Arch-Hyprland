@@ -1,8 +1,14 @@
-local utils = require("mp.utils")
+-- local utils = require("mp.utils")
 
 local exec = function(width, height)
-  utils.subprocess_detached({
-    args = { "mpv-window", width, height },
+  -- utils.subprocess_detached({
+  --   args = { "mpv-window", width, height },
+  -- })
+  mp.command_native_async({
+    name = "subprocess",
+    playback_only = true,
+    capture_stdout = false,
+    args = { "mpv-window", tostring(width), tostring(height) },
   })
 end
 
@@ -36,16 +42,16 @@ local scale = function(scale)
   exec(n_width, n_height)
 end
 
-mp.add_key_binding(nil, "window-scale-0.25", function()
-  scale(0.25)
-end, { repeatable = false })
-
 mp.add_key_binding(nil, "window-scale-0.5", function()
   scale(0.5)
 end, { repeatable = false })
 
 mp.add_key_binding(nil, "window-scale-1.0", function()
   scale(1.0)
+end, { repeatable = false })
+
+mp.add_key_binding(nil, "window-scale-1.25", function()
+  scale(1.25)
 end, { repeatable = false })
 
 mp.add_key_binding(nil, "window-scale-1.5", function()
