@@ -67,7 +67,7 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 -- vim.pack.add({
---   { src = "https://github.com/romus204/tree-sitter-manager.nvim" },
+--   { src = "https://github.com/romus204/tree-sitter-manager.nvim", version = vim.version.range("*") },
 -- })
 -- require("tree-sitter-manager").setup({
 --   border = "rounded",
@@ -110,5 +110,14 @@ vim.api.nvim_create_autocmd("FileType", {
 --     "yaml",
 --     "yuck",
 --     "zig",
+--   },
+--   noauto_install = {
+--     "c",
+--     "lua",
+--     "markdown",
+--     "markdown_inline",
+--     "query",
+--     "vim",
+--     "vimdoc",
 --   },
 -- })
