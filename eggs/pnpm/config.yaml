@@ -1,5 +1,9 @@
-globalBinDir: ${HOME}/language/node/pnpm-global/bin
-globalDir: ${HOME}/lanugage/node/pnpm-global
-storeDir: ${HOME}/language/node/pnpm-store
-cacheDir: ${HOME}/language/node/pnpm-cache
-stateDir: ${HOME}/language/node/pnpm-state
+globalBinDir: ${HOME}/language/node/pnpm/globalBin
+globalDir: ${HOME}/language/node/pnpm/global
+storeDir: ${HOME}/language/node/pnpm/store
+cacheDir: ${HOME}/language/node/pnpm/cache
+stateDir: ${HOME}/language/node/pnpm/state
+globalPackagesConfig:
+  permissions:
+    core-js:
+      build: true

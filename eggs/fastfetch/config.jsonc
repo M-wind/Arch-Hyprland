@@ -61,7 +61,8 @@
     //   "type": "codec",
     //   "showType": "decoder",
     //   "key": "  󰻜 Decoder",
-    //   "format": "{3} [{4}]",
+    //   // "format": "{3} [{4}]",
+    //   "format": "{3}",
     //   "keyColor":"magenta"
     // },
     "break",
@@ -69,7 +70,8 @@
     //   "type": "codec",
     //   "showType": "encoder",
     //   "key": "  󰞣 Encoder",
-    //   "format": "{3} [{4}]",
+    //   // "format": "{3} [{4}]",
+    //   "format": "{3}",
     //   "keyColor":"magenta"
     // },
     {

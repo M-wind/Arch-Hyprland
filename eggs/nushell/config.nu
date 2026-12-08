@@ -256,3 +256,19 @@ def tldrf [] {
 #   ^yazi ...$args
 #   printf '\x1b[\x36 q'
 # }
+
+# alias jcu = journalctl -u           # 按服务单元查看：jcu backup.service
+# alias jcf = journalctl -f           # 实时跟踪日志：jcf
+# alias jcuf = journalctl -fu         # 实时跟踪指定服务：jcuf backup.service
+# alias jce = journalctl -p err -xb   # 查看本次启动以来的错误日志
+
+# -u <单元>           按 systemd 服务或定时器过滤日志                         nginxjournalctl -u nginx.service
+# -f	                实时滚动追踪最新日志（类似 tail -f）	                  journalctl -fu backup.service
+# -n <行数>	          仅显示最近指定行数的日志（默认 10 行）	                journalctl -u ssh -n 100
+# -b	                按系统启动批次过滤（0 为本次，-1 为上次）	              journalctl -b -1 -p err
+# --since / --until	  按时间范围筛选，支持相对时间和绝对时间	                journalctl --since "2 hours ago"
+# -k	                仅查看内核日志（等效于 dmesg）	                        journalctl -k -b
+# -x / -e	            -x 附加错误解释说明；-e 直接跳到日志末尾	              journalctl -xeu docker.service
+# -o <格式>	          控制输出格式（如 cat 纯消息、json-pretty、short-iso）	  journalctl -u app -o cat
+# _PID= / _UID=	      按元数据字段精确匹配进程或用户	                        journalctl _PID=1234
+# -p <级别>	          按优先级过滤（emerg、alert、crit、err、warning、notice、info、debug）	journalctl -p err..alert

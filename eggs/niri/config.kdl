@@ -27,7 +27,7 @@ input {
         numlock
     }
     mouse {
-        accel-speed -0.6
+        accel-speed -0.7
         accel-profile "adaptive"
     }
     mod-key "Super"
@@ -55,12 +55,12 @@ recent-windows {
         Mod+Comma {
             previous-window scope="workspace"
         }
-        Mod+Shift+Period {
-            next-window filter="app-id"
-        }
-        Mod+Shift+Comma {
-            previous-window filter="app-id"
-        }
+        // Mod+Shift+Period {
+        //     next-window filter="app-id"
+        // }
+        // Mod+Shift+Comma {
+        //     previous-window filter="app-id"
+        // }
     }
 }
 layout {

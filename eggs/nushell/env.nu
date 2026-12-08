@@ -32,7 +32,7 @@ $env.FZF_DEFAULT_OPTS = "
 --bind 'ctrl-p:preview-up,ctrl-n:preview-down'
 "
 
-$env.DOTNET_ROOT = $env.HOME | path join language/dotnet
+# $env.DOTNET_ROOT = $env.HOME | path join language/dotnet
 # mpv vulkan Hardware video acceleration Support
 $env.RADV_EXPERIMENTAL = "video_decode,video_encode"
 
@@ -45,7 +45,7 @@ $env.PATH = (
     | prepend ($env.HOME | path join app tools)
     | prepend ($env.HOME | path join app 7z)
     | prepend ($env.HOME | path join app neovim bin)
-    | prepend ($env.HOME | path join app hypr)
+    # | prepend ($env.HOME | path join app hypr)
     | prepend ($env.HOME | path join app wallpaper)
     | prepend ($env._ZO_DATA_DIR)
     | prepend ($env.HOME | path join app formatters)
@@ -61,13 +61,12 @@ $env.PATH = (
     | prepend ($env.CARGO_HOME | path join bin)
     | prepend ($env.HOME | path join game)
     | prepend ($env.HOME | path join game wine bin)
-    | prepend ($env.HOME | path join language node 22.22.2 bin)
-    | prepend ($env.HOME | path join language node tools bin)
-    | prepend ($env.HOME | path join language node npm-global bin)
-    | prepend ($env.HOME | path join language node pnpm-global bin)
-    | prepend ($env.DOTNET_ROOT)
+    | prepend ($env.HOME | path join language node 26.14.0 bin)
+    | prepend ($env.HOME | path join language node pnpm bin)
+    | prepend ($env.HOME | path join language node pnpm globalBin)
     | prepend ($env.HOME | path join .config eww scripts)
     | uniq
+    # | prepend ($env.DOTNET_ROOT)
 )
 
 source ~/app/starship/starship.nu

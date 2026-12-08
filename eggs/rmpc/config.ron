@@ -3,7 +3,6 @@
 #![enable(unwrap_variant_newtypes)]
 (
     address: "~/.config/mpd/socket",
-    password: None,
     theme: "part",
     // cache_dir: "~/.config/rmpc/cache",
     cache_dir: None,
@@ -35,106 +34,106 @@
     keybinds: (
         clear: true,
         global: {
-            "q":          Quit,
-            "?":          ShowHelp,
-            ":":          CommandMode,
+            "q": Quit,
+            "?": ShowHelp,
+            ":": CommandMode,
             // "oI":         ShowCurrentSongInfo,
-            "oo":         ShowOutputs,
-            "op":         ShowDecoders,
-            "od":         ShowDownloads,
+            "oo": ShowOutputs,
+            "op": ShowDecoders,
+            "od": ShowDownloads,
             // "oP":         Partition(),
-            "z":          ToggleRepeat,
-            "x":          ToggleRandom,
-            "c":          ToggleConsume,
-            "v":          ToggleSingle,
-            "p":          TogglePause,
-            "s":          Stop,
-            ">":          NextTrack,
-            "<":          PreviousTrack,
-            "f":          SeekForward,
-            "<Right>":    SeekForward,
-            "b":          SeekBack,
-            "<Left>":     SeekBack,
-            "+":          VolumeUp,
-            "<Up>":       VolumeUp,
-            "_":          VolumeDown,
-            "<Down>":     VolumeDown,
-            "<S-L>":      NextTab,
-            "<S-H>":      PreviousTab,
-            "1":          SwitchToTab("Queue"),
-            "2":          SwitchToTab("Artists"),
-            "3":          SwitchToTab("Albums"),
-            "4":          SwitchToTab("Playlists"),
-            "5":          SwitchToTab("Search"),
-            "<C-u>":      Update,
-            "<C-r>":      Rescan,
+            "z": ToggleRepeat,
+            "x": ToggleRandom,
+            "c": ToggleConsume,
+            "v": ToggleSingle,
+            "p": TogglePause,
+            "s": Stop,
+            ">": NextTrack,
+            "<": PreviousTrack,
+            "f": SeekForward,
+            "<Right>": SeekForward,
+            "b": SeekBack,
+            "<Left>": SeekBack,
+            "+": VolumeUp,
+            "<Up>": VolumeUp,
+            "_": VolumeDown,
+            "<Down>": VolumeDown,
+            "<S-L>": NextTab,
+            "<S-H>": PreviousTab,
+            "1": SwitchToTab("Queue"),
+            "2": SwitchToTab("Artists"),
+            "3": SwitchToTab("Albums"),
+            "4": SwitchToTab("Playlists"),
+            "5": SwitchToTab("Search"),
+            "<C-u>": Update,
+            "<C-r>": Rescan,
         },
         navigation: {
-            "<Esc>":      Close,
-            "<CR>":       Confirm,
-            "k":          Up,
-            "j":          Down,
-            "h":          Left,
-            "l":          Right,
-            "<C-k>":      PaneUp,
-            "<C-Up>":     PaneUp,
-            "<C-j>":      PaneDown,
-            "<C-Down>":   PaneDown,
-            "<C-h>":      PaneLeft,
-            "<C-Left>":   PaneLeft,
-            "<C-l>":      PaneRight,
-            "<C-Right>":  PaneRight,
-            "<C-d>":      UpHalf,
-            "<C-f>":      DownHalf,
-            "<PageUp>":   PageUp,
+            "<Esc>": Close,
+            "<CR>": Confirm,
+            "k": Up,
+            "j": Down,
+            "h": Left,
+            "l": Right,
+            "<C-k>": PaneUp,
+            "<C-Up>": PaneUp,
+            "<C-j>": PaneDown,
+            "<C-Down>": PaneDown,
+            "<C-h>": PaneLeft,
+            "<C-Left>": PaneLeft,
+            "<C-l>": PaneRight,
+            "<C-Right>": PaneRight,
+            "<C-d>": UpHalf,
+            "<C-f>": DownHalf,
+            "<PageUp>": PageUp,
             "<PageDown>": PageDown,
-            "gg":         Top,
-            "G":          Bottom,
-            "<Space>":    Select,
+            "gg": Top,
+            "G": Bottom,
+            "<Space>": Select,
             // "<C-Space>":  InvertSelection,
-            "/":          EnterSearch,
-            "n":          NextResult,
-            "N":          PreviousResult,
-            "a":          Add,
-            "A":          AddAll,
-            "D":          Delete,
-            "<C-r>":      Rename,
-            "i":          FocusInput,
-            "oi":         ShowInfo,
-            "<C-m>":      ContextMenu(),
-            "<C-s>":      Save(kind: Modal(all: false, duplicates_strategy: Ask)),
-            "<C-a>":      Save(kind: Modal(all: true, duplicates_strategy: Ask)),
+            "/": EnterSearch,
+            "n": NextResult,
+            "N": PreviousResult,
+            "a": Add,
+            "A": AddAll,
+            "D": Delete,
+            "<C-r>": Rename,
+            "i": FocusInput,
+            "oi": ShowInfo,
+            "<C-m>": ContextMenu(),
+            "<C-s>": Save(kind: Modal(all: false, duplicates_strategy: Ask)),
+            "<C-a>": Save(kind: Modal(all: true, duplicates_strategy: Ask)),
             // "r":          Rate(),
         },
         queue: {
-            "d":          Delete,
-            "D":          DeleteAll,
-            "<CR>":       Play,
-            "C":          JumpToCurrent,
-            "X":          Shuffle,
+            "d": Delete,
+            "D": DeleteAll,
+            "<CR>": Play,
+            "C": JumpToCurrent,
+            "X": Shuffle,
         },
     ),
     cava: (
-      framerate: 60, // default 60
-      autosens: true, // default true
-      sensitivity: 100, // default 100
-      lower_cutoff_freq: 50, // not passed to cava if not provided
-      higher_cutoff_freq: 10000, // not passed to cava if not provided
-      input: (
-          method: Fifo,
-          source: "/tmp/mpd.fifo",
-          sample_rate: 44100,
-          channels: 2,
-          sample_bits: 16,
-      ),
-      smoothing: (
-          noise_reduction: 77, // default 77
-          monstercat: false, // default false
-          waves: false, // default false
-      ),
-      // this is a list of floating point numbers thats directly passed to cava
-      // they are passed in order that they are defined
-      eq: []
+        framerate: 60, // default 60
+        autosens: true, // default true
+        sensitivity: 100, // default 100
+        lower_cutoff_freq: 50, // not passed to cava if not provided
+        higher_cutoff_freq: 10000, // not passed to cava if not provided
+        input: (
+            method: Fifo,
+            source: "/tmp/mpd.fifo",
+            sample_rate: 44100,
+            channels: 2,
+            sample_bits: 16,
+        ),
+        smoothing: (
+            noise_reduction: 77, // default 77
+            monstercat: false, // default false
+            waves: false, // default false
+        ),
+        // this is a list of floating point numbers thats directly passed to cava
+        // they are passed in order that they are defined
+        eq: [],
     ),
     search: (
         case_sensitive: false,
@@ -142,13 +141,13 @@
         search_button: false,
         mode: Contains,
         tags: [
-            (value: "any",         label: "Any Tag"),
-            (value: "artist",      label: "Artist"),
-            (value: "album",       label: "Album"),
+            (value: "any", label: "Any Tag"),
+            (value: "artist", label: "Artist"),
+            (value: "album", label: "Album"),
             (value: "albumartist", label: "Album Artist"),
-            (value: "title",       label: "Title"),
-            (value: "filename",    label: "Filename"),
-            (value: "genre",       label: "Genre"),
+            (value: "title", label: "Title"),
+            (value: "filename", label: "Filename"),
+            (value: "genre", label: "Genre"),
         ],
     ),
     artists: (
@@ -171,22 +170,22 @@
                                     size: "100%",
                                     borders: "LEFT | RIGHT | TOP",
                                     border_symbols: Rounded,
-                                    pane: Pane(AlbumArt)
+                                    pane: Pane(AlbumArt),
                                 ),
                                 (
                                     size: "1",
                                     borders: "LEFT | RIGHT",
-                                    pane: Pane(Empty()) 
+                                    pane: Pane(Empty()),
                                 ),
                                 (
                                     size: "5",
                                     borders: "LEFT | RIGHT | BOTTOM",
                                     border_symbols: Rounded,
-                                    pane: Pane(Cava)
+                                    pane: Pane(Cava),
                                 ),
                             ],
                         ),
-                    ), 
+                    ),
                     (
                         size: "65%",
                         pane: Split(
@@ -195,20 +194,21 @@
                                 (
                                     size: "3",
                                     borders: "ALL",
-                                    border_symbols: Inherited(parent: Rounded, bottom_left: "├", bottom_right: "┤",),
+                                    border_symbols: Inherited(
+                                        parent: Rounded,
+                                        bottom_left: "├",
+                                        bottom_right: "┤",
+                                    ),
                                     pane: Split(
                                         direction: Horizontal,
                                         panes: [
-                                            (
-                                                size: "1",
-                                                pane: Pane(Empty())
-                                            ),
+                                            (size: "1", pane: Pane(Empty())),
                                             (
                                                 size: "100%",
-                                                pane: Pane(QueueHeader())
+                                                pane: Pane(QueueHeader()),
                                             ),
-                                        ]
-                                    )
+                                        ],
+                                    ),
                                 ),
                                 (
                                     size: "100%",
@@ -217,19 +217,13 @@
                                     pane: Split(
                                         direction: Horizontal,
                                         panes: [
-                                            (
-                                                size: "1",
-                                                pane: Pane(Empty())
-                                            ),
-                                            (
-                                                size: "100%",
-                                                pane: Pane(Queue)
-                                            ),
-                                        ]
+                                            (size: "1", pane: Pane(Empty())),
+                                            (size: "100%", pane: Pane(Queue)),
+                                        ],
                                     ),
                                 ),
                             ],
-                        )
+                        ),
                     ),
                 ],
             ),
@@ -241,8 +235,15 @@
             pane: Split(
                 size: "100%",
                 direction: Vertical,
-                panes: [(pane: Pane(Artists), size: "100%", borders: "ALL", border_symbols: Rounded)],
-            )
+                panes: [
+                    (
+                        pane: Pane(Artists),
+                        size: "100%",
+                        borders: "ALL",
+                        border_symbols: Rounded,
+                    ),
+                ],
+            ),
         ),
         (
             name: "Albums",
@@ -251,8 +252,15 @@
             pane: Split(
                 size: "100%",
                 direction: Vertical,
-                panes: [(pane: Pane(Albums), size: "100%", borders: "ALL", border_symbols: Rounded)],
-            )
+                panes: [
+                    (
+                        pane: Pane(Albums),
+                        size: "100%",
+                        borders: "ALL",
+                        border_symbols: Rounded,
+                    ),
+                ],
+            ),
         ),
         (
             name: "Playlists",
@@ -261,8 +269,15 @@
             pane: Split(
                 size: "100%",
                 direction: Vertical,
-                panes: [(pane: Pane(Playlists), size: "100%", borders: "ALL", border_symbols: Rounded)],
-            )
+                panes: [
+                    (
+                        pane: Pane(Playlists),
+                        size: "100%",
+                        borders: "ALL",
+                        border_symbols: Rounded,
+                    ),
+                ],
+            ),
         ),
         (
             name: "Search",
@@ -271,8 +286,15 @@
             pane: Split(
                 size: "100%",
                 direction: Vertical,
-                panes: [(pane: Pane(Search), size: "100%", borders: "ALL", border_symbols: Rounded)],
-            )
+                panes: [
+                    (
+                        pane: Pane(Search),
+                        size: "100%",
+                        borders: "ALL",
+                        border_symbols: Rounded,
+                    ),
+                ],
+            ),
         ),
     ],
 )

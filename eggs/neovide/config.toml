@@ -2,6 +2,7 @@ tabs = false
 idle = true
 fork = false
 frame = "none"
+startup-message-capture = false
 
 [font]
 # normal = ["monospace", "Apple Color Emoji", "LXGW WenKai Mono GB Screen"]

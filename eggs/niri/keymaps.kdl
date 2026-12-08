@@ -41,6 +41,9 @@ binds {
     Mod+M hotkey-overlay-title="Open Video Player: Mpv" repeat=false {
         spawn-sh "mpv --player-operation-mode=pseudo-gui"
     }
+    Mod+Shift+M hotkey-overlay-title="Open Music Player: Folia" repeat=false {
+        spawn-sh "~/app/folia/folia-major"
+    }
     Mod+N hotkey-overlay-title="Open Text Editer: Neovide" repeat=false {
         spawn "neovide"
     }

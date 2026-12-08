@@ -79,7 +79,7 @@ window-rule {
 }
 window-rule {
     match app-id="neovide"
-    opacity 0.69
+    // opacity 0.79
     background-effect {
         blur true
         xray false
@@ -96,6 +96,11 @@ window-rule {
 window-rule {
     match app-id="zen"
     open-maximized false
+    open-fullscreen false
+}
+window-rule {
+    match app-id="folia-major"
+    open-maximized true
     open-fullscreen false
 }
 window-rule {
