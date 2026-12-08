@@ -1,10 +1,20 @@
-theme = "default"
+[idle]
+enabled = false
+lock_after_seconds = 300
+lock_before_sleep = true
 
 [background]
 mode = "file"
 path = "~/background/img/back10.jpg"
-blur_radius = 0
-dim_strength = 32
+blur_strength = 0
+dim_strength = 24
+
+# [background.slideshow]
+# enabled = true
+# directory = "~/background/img"
+# mode = "timed"
+# order = "random"
+# change_every_seconds = 60
 
 [battery]
 enabled = false
@@ -12,34 +22,6 @@ enabled = false
 [weather]
 enabled = true
 location = "ChangSha"
-
-[now_playing]
-include_players = ["mpv", "mpd", "zen"]
-
-[visuals.avatar]
-image_path = "/home/zwind/background/avatar.png"
-# size = 150
-# x = 0
-# y = -120
-
-[visuals.clock]
-font_family = "JetBrainsMono NFM"
-font_weight = 700
-font_style = "normal"
-# color = "#FFFFFFB0"
-
-[visuals.date]
-font_family = "JetBrainsMono NFM"
-# color = "#FFFFFFA0"
-
-[visuals.input]
-font_family = "JetBrainsMono NFM"
-background_color = "rgba(255, 255, 255, 0.15)"
-
-[visuals.username]
-text = "Z_wind"
-font_size = 39
-font_family = "TypoGraphica"
 
 [visuals.weather.icon]
 size = 40
@@ -55,6 +37,37 @@ font_family = "TypoGraphica"
 [visuals.weather.location]
 font_style = "italic"
 font_family = "JetBrainsMono NFM"
+# color = "#D6E3FF5C"
+
+[visuals.avatar]
+image_path = "/home/zwind/background/avatar.png"
+
+[visuals.clock]
+font_family = "JetBrainsMono NFM"
+font_weight = 700
+font_style = "normal"
+color = "rgba(255, 255, 255, 0.59)"
+
+[visuals.date]
+font_family = "JetBrainsMono NFM"
+color = "rgba(255, 255, 255, 0.49)"
+
+[visuals.input]
+placeholder = "password"
+font_family = "JetBrainsMono NFM"
+background_color = "rgba(255, 255, 255, 0.20)"
+
+[visuals.placeholder]
+enabled = true
+color = "rgba(255, 255, 255, 0.49)"
+
+[visuals.username]
+text = "Z_wind"
+font_size = 39
+font_family = "TypoGraphica"
+
+[now_playing]
+include_players = ["mpv", "mpd", "zen"]
 
 [visuals.now_playing]
 enabled = true
